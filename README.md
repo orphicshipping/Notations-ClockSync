@@ -2,6 +2,14 @@
 
 **Map device timestamps into a declared reference clock while retaining timing uncertainty and original observations.**
 
+## Notation Systems and this instrument
+
+**Notation Systems develops evidence-backed industrial intelligence and computational instrumentation, connecting domain expertise and observations to bounded, inspectable work.** Its domains remain **PAYLOAD** (physical operations, facilities, materials and logistics, including Caravan), **LANDSHARK** (land/site and spatial constraints), and **TRADEWIND** (contracts, prices and exposure). PayloadOS/ESM govern industrial evidence/state; Dossier Services packages scoped service outputs.
+
+**Notations ClockSync** is this repository's current identity; the existing Time Sync capability and `tbrt` API retain their mathematical and compatibility contracts. It supplies **declared clock mappings and timing uncertainty**, not network synchronization or authority to rewrite device clocks. [Notations Systems Terminal (NET)](https://github.com/giasonpooni/Notations-Systems-Terminal) coordinates typed investigations without absorbing the numerical implementation; NET / `net` / `ciw` identities remain intact. Older repository titles and runtime pins below remain historical compatibility context.
+
+The intended expertise-amplification path is **expert input → reviewed specification → bounded execution → observations and checks → authorized integration/release**. Manufacturing, robotics, materials, GIS/remote sensing, DSP and analytics are workload families, not completed adapters. Cartesian Graphics is the firm's games/graphics/physics/simulation label; 1792 is a reference workload, not a clock-quality certificate. Evidence, operation, execution and verification remain distinct; source, receipt, knowledge and game time are not interchangeable. General capture/rebuild work remains a target; logical containers are not OS security sandboxes. This README does not publish a package or change any API, licence or qualification. Measure accepted useful work alongside human effort, cost, rework and domain-specific validation.
+
 | NET micro-tool | Identity and scope |
 | --- | --- |
 | User-facing name | **Time Sync** |
