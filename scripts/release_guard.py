@@ -11,7 +11,7 @@ import tomllib
 
 
 def check_request(repository: str, ref_type: str, ref_name: str, confirmation: str, version: str) -> None:
-    if repository != "giasonpooni/Notations-ClockSync":
+    if repository != "atomtrapping/Notations-ClockSync":
         raise ValueError("wrong publishing repository")
     if ref_type != "tag" or ref_name != f"v{version}":
         raise ValueError("publish from the exact version tag, not a branch")

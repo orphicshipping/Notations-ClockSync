@@ -118,3 +118,81 @@ ClockSync does **not** fit models, implement NTP/PTP/GNSS protocols, convert UTC
 NET owns composition and dispatch. ClockSync remains an independently usable numerical provider. ESM keeps evidence admission and canonical-state authority. No live workbench, acquisition or device-control adapter is installed by this release.
 
 [Operation contract](https://github.com/giasonpooni/Notations-ClockSync/blob/main/docs/CONTRACT.md) · [Numerics](https://github.com/giasonpooni/Notations-ClockSync/blob/main/docs/NUMERICS.md) · [Stack role](https://github.com/giasonpooni/Notations-ClockSync/blob/main/docs/STACK_ROLE.md) · [Changelog](https://github.com/giasonpooni/Notations-ClockSync/blob/main/CHANGELOG.md) · [License](https://github.com/giasonpooni/Notations-ClockSync/blob/main/LICENSE)
+
+## Organization
+
+**Notation Systems Inc** is the parent organization: a scientific computing and systems engineering company developing computational instruments, software and interactive environments for understanding and building physical and virtual systems.
+
+The company's development direction connects measurement, state estimation and sensor fusion, scientific modelling, simulation and execution, from materials and machines to interactive worlds.
+
+| Division | Focus |
+| --- | --- |
+| **Notations Gaming** | Games, graphics, world building, interactive environments and gameplay simulation. |
+| **Notations Manufacturing** | Design, machinery integration, process development, fabrication and production systems. |
+| **Notations Laboratories** | Research and experimental validation in scientific computing, measurement, physics and chemistry modelling, materials and simulation. |
+
+**Repository role:** Time Sync is a **Notations Laboratories** timing instrument that maps timestamps through supplied affine clock models and propagates joint uncertainty. This supports the timing layer of future measurement and sensor fusion workflows; clock fitting, device synchronization and stream resampling remain separate work.
+
+## Run
+
+Python 3.11+ and NumPy are required.
+
+```bash
+python -m pip install -e '.[dev]'
+python -m pytest
+python examples/replay.py
+```
+
+The example uses synthetic clock identities and prints a replayable input/result record. CI runs tests and examples on Python 3.11 and 3.12.
+
+For the optional existing SET exchange contract:
+
+```bash
+python -m pip install -e '.[dev,exchange]'
+python examples/exchange.py
+```
+
+`tbrt.exchange.export_result` exports `notation.instrument.result-artifact.v1` and validates it using the source-pinned SET package. It preserves complete `input_payload` and `numerical_result` snapshots. The example maps the event-time delta from its declared reference origin into a seconds-valued component, with propagated variance; the full anchored model remains in the numerical result. The all-zero source revision is an explicit synthetic caller placeholder. Artifact creation time is caller-supplied metadata, separate from event time. Conformance does not establish CIW execution integration or independent verification.
+
+## API
+
+```python
+import numpy as np
+from tbrt import AffineClockModel, ClockFrame, TimestampObservation, reconcile_time
+
+device = ClockFrame("sensor-1", "device-monotonic", "s")
+reference = ClockFrame("reference-1", "reference-monotonic", "s")
+raw = TimestampObservation(103.0, device, evidence_id="observation-17")
+clock = AffineClockModel(
+    model_id="clock-map-4",
+    source_frame=device,
+    reference_frame=reference,
+    device_origin=100.0,
+    reference_origin=1000.0,
+    skew=1.00002,
+    offset=0.0003,
+    valid_device_interval=(100.0, 110.0),
+)
+# Covariance variable order is [device_time, skew, offset].
+result = reconcile_time(raw, clock, np.diag([1e-6, 1e-10, 4e-6]))
+assert result.observation is raw
+assert result.reference_origin == 1000.0
+```
+
+`reconcile_time` validates identities, the inclusive applicability interval, covariance symmetry/positive semidefiniteness, and finite arithmetic. Covariance cross-terms are included. `expected_reference=` optionally pins the destination frame. Inputs and result snapshots are immutable; the caller's covariance is copied.
+
+## Position and authority
+
+PPDA preserves acquisition evidence and raw timestamps. TBRT produces a derived event-time coordinate for STFE, GSIE, GTE, or calibration workloads that require aligned time. It does not acquire samples, change clocks, infer missing timestamps, admit evidence, authorize state, or actuate hardware. Receipt time and knowledge time remain separate metadata.
+
+This package is independently executable, with optional SET contract export. The stack relationships describe numerical boundaries; no live PPDA, STFE, GSIE, GTE, CIW, SCR, or ESM adapter is included. **Notations Engineering Terminal** is the current workbench title; `ciw` remains its runtime and contract namespace.
+
+## Limits
+
+- Supplied, positive-skew affine models only; no clock fitting, piecewise drift model, resampling, or out-of-order buffering.
+- Explicit seconds only. Time-scale names are identities, not implementations of UTC/TAI/GNSS conversion or leap-second handling.
+- Domain checks apply to the nominal input timestamp. Uncertainty support is not bounded by those checks.
+- Uncertainty is first-order propagation. With uncertain, correlated skew and timestamp, it is not the exact transformed distribution or exact transformed mean.
+- Model IDs and evidence IDs are caller references; they are not certificates of synchronization quality or metrological traceability.
+
+See [contract](docs/CONTRACT.md), [numerics](docs/NUMERICS.md), and [stack role](docs/STACK_ROLE.md). License: MPL-2.0.

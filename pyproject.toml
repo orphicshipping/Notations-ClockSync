@@ -23,11 +23,11 @@ classifiers = [
 dependencies = ["numpy>=1.24"]
 
 [project.urls]
-Homepage = "https://github.com/giasonpooni/Notations-ClockSync"
-Documentation = "https://github.com/giasonpooni/Notations-ClockSync/blob/main/README.md"
-Repository = "https://github.com/giasonpooni/Notations-ClockSync"
-Issues = "https://github.com/giasonpooni/Notations-ClockSync/issues"
-Changelog = "https://github.com/giasonpooni/Notations-ClockSync/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/atomtrapping/Notations-ClockSync"
+Documentation = "https://github.com/atomtrapping/Notations-ClockSync/blob/main/README.md"
+Repository = "https://github.com/atomtrapping/Notations-ClockSync"
+Issues = "https://github.com/atomtrapping/Notations-ClockSync/issues"
+Changelog = "https://github.com/atomtrapping/Notations-ClockSync/blob/main/CHANGELOG.md"
 
 [project.scripts]
 clocksync = "tbrt.cli:main"
