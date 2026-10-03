@@ -126,3 +126,13 @@ This package is independently executable, with optional SET contract export. The
 - Model IDs and evidence IDs are caller references; they are not certificates of synchronization quality or metrological traceability.
 
 See [contract](docs/CONTRACT.md), [numerics](docs/NUMERICS.md), and [stack role](docs/STACK_ROLE.md). License: MPL-2.0.
+
+## Instrument role
+
+[Notations Systems Terminal](https://github.com/atomtrapping/Notations-Systems-Terminal) composes supported investigations without absorbing the numerical implementation. The existing TBRT / `tbrt` identities remain; a display-name change is not a new API or installed adapter. The firm's operational products and Notations Gaming's creative/IP work retain separate domain, state and release responsibilities. [Current organization](#organization).
+
+## Research profile
+
+**Question:** what information and uncertainty must survive a declared clock-coordinate transformation? Use the existing affine specimen and refusal cases to examine correlated covariance propagation, origin/delta arithmetic, applicability boundaries and replay.
+
+Proposed measurements include reference disagreement, refusal behavior, retained-source fidelity and end-to-end execution cost. A replay match is not a clock calibration certificate. Python/Julia/Rust/C++ interoperability and CUDA comparisons require their own implemented providers and evidence; this Python instrument does not acquire them through a portfolio label. [Historical research protocol](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/b41b84922d4963a9206202029afd1e78b9451f9c/RESEARCH_PROGRAMME.md).
