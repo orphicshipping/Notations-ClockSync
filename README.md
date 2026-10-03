@@ -1,10 +1,31 @@
-# ClockSync
+# Time Sync
 
 **Apply a declared clock mapping. Keep the original timestamp. Propagate timing uncertainty.**
 
-A small **Notation Systems** instrument for telemetry, measurement and simulation pipelines. ClockSync turns one device event timestamp into a reference-clock coordinate using a caller-supplied affine model and joint covariance. It does not set clocks or estimate a synchronization model.
+ClockSync implements **Time Sync**, a **Notation Systems Inc** instrument for telemetry, measurement and simulation pipelines. ClockSync turns one device event timestamp into a reference-clock coordinate using a caller-supplied affine model and joint covariance. It does not set clocks or estimate a synchronization model.
 
-**Status:** 0.1.0 release candidate. Source and distribution checks are available; this README does not assert that a PyPI release has been published. See the [publishing checklist](https://github.com/giasonpooni/Notations-ClockSync/blob/main/docs/PUBLISHING.md).
+**Status:** 0.1.0 release candidate. Source and distribution checks are available; this README does not assert that a PyPI release has been published. See the [publishing checklist](https://github.com/atomtrapping/Notations-ClockSync/blob/main/docs/PUBLISHING.md).
+
+| NET micro-tool | Identity and scope |
+| --- | --- |
+| User-facing name | **Time Sync** |
+| Proposed NET operation | `time.sync` |
+| Implementation repository | `Notations-ClockSync` |
+| Existing provider and import | Time-Base Reconciliation Runtime / TBRT; `tbrt` |
+| Existing API and command | `reconcile_time` · `clocksync` |
+| Current boundary | Supplied positive-skew affine clock mapping with first-order joint-covariance propagation |
+
+`time.sync` is the agreed NET-facing target, **not a newly installed command,
+network clock-synchronization protocol or multiplayer synchronization service**.
+Use the existing `tbrt` API or ClockSync CLI documented below. The tool maps timestamps using a
+caller-supplied model; it does not fit clocks, change device clocks, resample
+streams or implement UTC/TAI/GNSS conversion.
+
+NET owns session composition and dispatch; this provider owns declared clock
+mapping and timing uncertainty. Evidence, operation specifications, execution
+attempts and verification records remain distinct. Source event time, receipt
+time and knowledge time are not collapsed into one timestamp. Imports, numerical contracts, historical provider pins and licence terms
+are unchanged.
 
 | Interface | Identity |
 |---|---|
@@ -71,7 +92,7 @@ assert result.observation is observation
 print(result.event_time, result.standard_uncertainty)
 ```
 
-`from tbrt.cli import reconcile_payload` exposes the same JSON boundary as the CLI. Existing typed APIs and the numerical core are unchanged. Read the [JSON/CLI contract](https://github.com/giasonpooni/Notations-ClockSync/blob/main/docs/CLI.md) for field names, defaults, refusal behavior and exit codes.
+`from tbrt.cli import reconcile_payload` exposes the same JSON boundary as the CLI. Existing typed APIs and the numerical core are unchanged. Read the [JSON/CLI contract](https://github.com/atomtrapping/Notations-ClockSync/blob/main/docs/CLI.md) for field names, defaults, refusal behavior and exit codes.
 
 ## Retained information and refusal behavior
 
@@ -117,7 +138,7 @@ ClockSync does **not** fit models, implement NTP/PTP/GNSS protocols, convert UTC
 
 NET owns composition and dispatch. ClockSync remains an independently usable numerical provider. ESM keeps evidence admission and canonical-state authority. No live workbench, acquisition or device-control adapter is installed by this release.
 
-[Operation contract](https://github.com/giasonpooni/Notations-ClockSync/blob/main/docs/CONTRACT.md) · [Numerics](https://github.com/giasonpooni/Notations-ClockSync/blob/main/docs/NUMERICS.md) · [Stack role](https://github.com/giasonpooni/Notations-ClockSync/blob/main/docs/STACK_ROLE.md) · [Changelog](https://github.com/giasonpooni/Notations-ClockSync/blob/main/CHANGELOG.md) · [License](https://github.com/giasonpooni/Notations-ClockSync/blob/main/LICENSE)
+[Operation contract](https://github.com/atomtrapping/Notations-ClockSync/blob/main/docs/CONTRACT.md) · [Numerics](https://github.com/atomtrapping/Notations-ClockSync/blob/main/docs/NUMERICS.md) · [Stack role](https://github.com/atomtrapping/Notations-ClockSync/blob/main/docs/STACK_ROLE.md) · [Changelog](https://github.com/atomtrapping/Notations-ClockSync/blob/main/CHANGELOG.md) · [License](https://github.com/atomtrapping/Notations-ClockSync/blob/main/LICENSE)
 
 ## Organization
 
