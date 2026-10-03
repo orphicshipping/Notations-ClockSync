@@ -142,3 +142,27 @@ The company's development direction connects measurement, state estimation and s
 **Question:** what information and uncertainty must survive a declared clock-coordinate transformation? Use the existing affine specimen and refusal cases to examine correlated covariance propagation, origin/delta arithmetic, applicability boundaries and replay.
 
 Proposed measurements include reference disagreement, refusal behavior, retained-source fidelity and end-to-end execution cost. A replay match is not a clock calibration certificate. Python/Julia/Rust/C++ interoperability and CUDA comparisons require their own implemented providers and evidence; this Python instrument does not acquire them through a portfolio label. [Historical research protocol](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/b41b84922d4963a9206202029afd1e78b9451f9c/RESEARCH_PROGRAMME.md).
+
+## Portable instrument surface
+
+The portable `notations.instrument.v1` manifest declares `time.sync.v1` and the
+existing `tbrt.affine-clock-reconcile.v1` operation. The instrument surface is
+**INSTRUMENT / 0.1.0 release candidate**; this does not imply PyPI publication.
+
+See [problem](portfolio/problem.md), [model](portfolio/model.md) and
+[verification](portfolio/verification.md). The generator calls the installed
+package to retain the canonical synthetic specimen, a deliberate refusal,
+source/artifact identities and three diagnostic representations. The viewing
+[notebook](notebooks/clocksync_demo.ipynb) calls the package too. The
+[benchmark](benchmarks/benchmark.py) records an observation without a pass/fail
+performance threshold.
+
+```sh
+python scripts/build_instrument_surface.py --output-dir instrument-evidence
+python benchmarks/benchmark.py --iterations 10000
+```
+
+The core verification suite retains zero-skip JUnit evidence; the separate
+pinned SET exchange job continues to qualify the optional adapter. Generated
+representations do not establish physical synchronization accuracy, metrological
+traceability, a confidence interval or execution authority.
