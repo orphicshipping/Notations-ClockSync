@@ -11,14 +11,15 @@ check_bundle = GUARD["check_bundle"]
 
 
 def test_release_request():
-    check_request("giasonpooni/Notations-ClockSync", "tag", "v0.1.0", "publish-v0.1.0", "0.1.0")
+    check_request("atomtrapping/Notations-ClockSync", "tag", "v0.1.0", "publish-v0.1.0", "0.1.0")
 
 
 @pytest.mark.parametrize("arguments", [
     ("other/repo", "tag", "v0.1.0", "publish-v0.1.0", "0.1.0"),
-    ("giasonpooni/Notations-ClockSync", "branch", "v0.1.0", "publish-v0.1.0", "0.1.0"),
-    ("giasonpooni/Notations-ClockSync", "tag", "v0.2.0", "publish-v0.1.0", "0.1.0"),
-    ("giasonpooni/Notations-ClockSync", "tag", "v0.1.0", "yes", "0.1.0"),
+    ("giasonpooni/Notations-ClockSync", "tag", "v0.1.0", "publish-v0.1.0", "0.1.0"),
+    ("atomtrapping/Notations-ClockSync", "branch", "v0.1.0", "publish-v0.1.0", "0.1.0"),
+    ("atomtrapping/Notations-ClockSync", "tag", "v0.2.0", "publish-v0.1.0", "0.1.0"),
+    ("atomtrapping/Notations-ClockSync", "tag", "v0.1.0", "yes", "0.1.0"),
 ])
 def test_release_request_refuses_mismatch(arguments):
     with pytest.raises(ValueError):
