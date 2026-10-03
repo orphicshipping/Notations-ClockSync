@@ -23,7 +23,7 @@ attempts and verification records remain distinct. Source event time, receipt
 time and knowledge time are not collapsed into one timestamp. Repository URLs,
 imports, contracts, historical pins and licence terms are unchanged.
 
-[Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) · [Stack placement and ownership](docs/STACK.md) · [Diagram atlas](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/DIAGRAMS.md) · [License](LICENSE)
+[Notations Engineering Terminal (CIW)](https://github.com/atomtrapping/Notations-Systems-Terminal) · [Stack placement and ownership](docs/STACK.md) · [Diagram atlas](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/DIAGRAMS.md) · [License](LICENSE)
 
 **TBRT** is a bounded numerical instrument for translating a device event timestamp into an explicitly identified reference clock. It retains the original observation, supplied model, and uncertainty inputs. This repository implements one operation: affine clock reconciliation with first-order joint-covariance propagation.
 
