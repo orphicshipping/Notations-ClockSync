@@ -49,6 +49,18 @@ t_\mathrm{ref}=t_{\mathrm{ref},0}+a(t_\mathrm{device}-t_{\mathrm{device},0})+b.
 
 The result keeps `reference_origin` and `event_time_delta` separately. Its scalar `event_time` property is a rounded convenience representation. Source timestamps already rounded before input cannot be reconstructed.
 
+## Organization
+
+**Notation Systems Inc** is the parent organization.
+
+| Division | Focus |
+| --- | --- |
+| **Notations Gaming** | Games, graphics and interactive worlds. |
+| **Notations Manufacturing** | Industrial design, materials and manufacturing systems. |
+| **Notations Laboratories** | Research, scientific computing, simulation and experimental validation. |
+
+This repository contributes time synchronization and clock uncertainty tools to **Notations Laboratories**, supporting synchronized measurement and machine integration across the divisions.
+
 ## Run
 
 Python 3.11+ and NumPy are required.
